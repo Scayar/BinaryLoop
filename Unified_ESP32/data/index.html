@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LASER TRAP // SCAYAR</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="scanline"></div>
+    <div class="container">
+        
+        <!-- HEADER -->
+        <header>
+            <div class="logo">LASER_TRAP <span class="blink">_</span></div>
+            <nav>
+                <a href="#home" onclick="showSection('home')">HOME</a>
+                <a href="#leaderboard" onclick="showSection('leaderboard')">LEADERBOARD</a>
+                <a href="#about" onclick="showSection('about')">ABOUT</a>
+            </nav>
+        </header>
+
+        <!-- HOME SECTION -->
+        <section id="home" class="active">
+            <div class="hero">
+                <h1>SYSTEM BREACH DETECTED</h1>
+                <p>DID YOU DEFEAT THE LASER?</p>
+                <button class="cy-btn" onclick="showSection('entry')">ENTER TOKEN</button>
+            </div>
+        </section>
+
+        <!-- ENTRY SECTION -->
+        <section id="entry" class="hidden">
+            <div class="card">
+                <h2>IDENTIFICATION</h2>
+                <form id="hackForm">
+                    <div class="input-group">
+                        <label>AGENT NAME</label>
+                        <input type="text" id="name" placeholder="Enter Name" required>
+                    </div>
+                    <div class="input-group">
+                        <label>CLASS / UNIT</label>
+                        <input type="text" id="className" placeholder="e.g. 10-A">
+                    </div>
+                    <div class="input-group">
+                        <label>ACCESS TOKEN</label>
+                        <input type="text" id="token" placeholder="XXXXXX" maxlength="6" required style="text-transform:uppercase;">
+                    </div>
+                    <button type="submit" class="cy-btn glitch-effect">INITIATE UPLOAD</button>
+                </form>
+                <div id="statusMsg"></div>
+            </div>
+        </section>
+
+        <!-- LEADERBOARD SECTION -->
+        <section id="leaderboard" class="hidden">
+            <h2>TOP AGENTS</h2>
+            <div class="table-wrapper">
+                <table id="scoreTable">
+                    <thead>
+                        <tr>
+                            <th>RANK</th>
+                            <th>AGENT</th>
+                            <th>UNIT</th>
+                            <th>SCORE</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- JS WILL POPULATE -->
+                        <tr><td colspan="4">LOADING DATA...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+        
+        <!-- ABOUT SECTION -->
+        <section id="about" class="hidden">
+            <div class="card about-card">
+                <h2>ABOUT THE ARCHITECT</h2>
+                <div class="profile">
+                    <h3>SCAYAR</h3>
+                    <p>Full Stack Developer & Hardware Engineer</p>
+                    <div class="links">
+                        <a href="https://scayar.com" target="_blank" class="link-item">SCAYAR.COM</a>
+                        <a href="https://github.com/Scayar" target="_blank" class="link-item">GITHUB</a>
+                    </div>
+                </div>
+                <div class="project-info">
+                    <h3>PROJECT DATA</h3>
+                    <p>ESP32 Dual-Core Laser Interceptor System. Features real-time rhythm analysis and binary logic decryption mechanisms.</p>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

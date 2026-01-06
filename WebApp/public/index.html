@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LASER TRAP // SCAYAR</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Share+Tech+Mono&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <div class="scanline"></div>
+    <div class="container">
+
+        <!-- HEADER -->
+        <header>
+            <div class="logo">LASER_TRAP <span class="blink">_</span></div>
+            <nav>
+                <a href="#home" onclick="showSection('home')">HOME</a>
+                <a href="#leaderboard" onclick="showSection('leaderboard')">LEADERBOARD</a>
+                <a href="#about" onclick="showSection('about')">ABOUT</a>
+            </nav>
+        </header>
+
+        <!-- HOME SECTION -->
+        <section id="home" class="active">
+            <div class="hero">
+                <h1>SYSTEM BREACH DETECTED</h1>
+                <p>DID YOU DEFEAT THE LASER?</p>
+                <button class="cy-btn" onclick="showSection('entry')">ENTER TOKEN</button>
+            </div>
+        </section>
+
+        <!-- ENTRY SECTION -->
+        <section id="entry" class="hidden">
+            <div class="card">
+                <h2>IDENTIFICATION</h2>
+                <form id="hackForm">
+                    <div class="input-group">
+                        <label>AGENT NAME</label>
+                        <input type="text" id="name" placeholder="Enter Name" required>
+                    </div>
+                    <div class="input-group">
+                        <label>CLASS / UNIT</label>
+                        <input type="text" id="className" placeholder="e.g. 10-A">
+                    </div>
+                    <div class="input-group">
+                        <label>ACCESS TOKEN</label>
+                        <input type="text" id="token" placeholder="XXXXXX" maxlength="6" required
+                            style="text-transform:uppercase;">
+                    </div>
+                    <button type="submit" class="cy-btn glitch-effect">INITIATE UPLOAD</button>
+                </form>
+                <div id="statusMsg"></div>
+            </div>
+        </section>
+
+        <!-- LEADERBOARD SECTION -->
+        <section id="leaderboard" class="hidden">
+            <h2>TOP AGENTS</h2>
+            <div class="table-wrapper">
+                <table id="scoreTable">
+                    <thead>
+                        <tr>
+                            <th>RANK</th>
+                            <th>AGENT</th>
+                            <th>UNIT</th>
+                            <th>SCORE</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- JS WILL POPULATE -->
+                        <tr>
+                            <td colspan="4">LOADING DATA...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- ABOUT SECTION -->
+        <section id="about" class="hidden">
+            <div class="card about-card">
+                <h2>SYSTEM ARCHITECTURE</h2>
+
+                <div class="about-grid">
+                    <div class="about-item">
+                        <h3>BINARY LOOP ENGINE</h3>
+                        <p>
+                            At the core lies the <strong>Binary Loop v10</strong> firmware, running on an ESP32
+                            microcontroller.
+                            It simulates a high-security encryption interface where users must perform real-time
+                            <strong>XOR (Exclusive OR)</strong> logic operations to decrypt incoming signals.
+                        </p>
+                    </div>
+
+                    <div class="about-item">
+                        <h3>TOKENIZATION PROTOCOL</h3>
+                        <p>
+                            The system operates on an <strong>Offline Zero-Trust Model</strong>.
+                            Upon completing the challenge, the ESP32 generates a cryptographically hashed
+                            <strong>4-Digit Token</strong> using a shared secret salt (Seed: 7919).
+                            This physically bridges the air-gapped game hardware with this web terminal.
+                        </p>
+                    </div>
+
+                    <div class="about-item">
+                        <h3>HARDWARE STACK</h3>
+                        <p>
+                        <ul>
+                            <li><strong>ESP32 Dev Module</strong>: Dual-Core 240MHz Processor.</li>
+                            <li><strong>OLED (128x64)</strong>: I2C Display for Cipher Visuals.</li>
+                            <li><strong>Laser Tripwire</strong>: High-speed LDR (Light Dependent Resistor) interrupt
+                                sensor.</li>
+                            <li><strong>NeoPixel</strong>: RGB State Feedback.</li>
+                        </ul>
+                        </p>
+                    </div>
+
+                    <div class="about-item">
+                        <h3>EDUCATIONAL OBJECTIVE</h3>
+                        <p>
+                            Designed to gamify <strong>Boolean Algebra</strong> and <strong>Binary Arithmetic</strong>.
+                            Players engage with concepts like Rising-Edge Detection, Logic Gates, and
+                            Cryptographic Hashing in a high-pressure, interactive environment.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="profile">
+                    <h3>ARCHITECT: SCAYAR</h3>
+                    <p>Advanced Systems Engineer & Full Stack Developer</p>
+                    <div class="links">
+                        <a href="https://scayar.com" target="_blank" class="link-item">SCAYAR.COM</a>
+                        <a href="https://github.com/Scayar" target="_blank" class="link-item">GITHUB_REPO</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

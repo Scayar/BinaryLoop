@@ -1,27 +1,26 @@
 [
   {
     "name": "Scayar",
+    "class": "Dev [MASTER]",
     "score": 9999,
-    "class": "Dev",
-    "token": "ADMIN"
+    "token": "ADMIN",
+    "verified": true,
+    "date": "2026-01-01T00:00:00.000Z"
   },
   {
     "name": "Ghost",
+    "class": "12-A [L15]",
     "score": 5000,
-    "class": "12-A",
-    "token": "X9X9X9"
+    "token": "1234",
+    "verified": true,
+    "date": "2026-01-02T00:00:00.000Z"
   },
   {
     "name": "Neo",
+    "class": "11-B [L10]",
     "score": 4500,
-    "class": "11-B",
-    "token": "MATRIX"
-  },
-  {
-    "name": "talal nasher",
-    "class": "12",
-    "token": "85838A",
-    "score": 1430,
-    "date": "2026-01-04T08:05:48.803Z"
+    "token": "5678",
+    "verified": true,
+    "date": "2026-01-03T00:00:00.000Z"
   }
 ]

@@ -4,9 +4,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>LASER TRAP // SCAYAR</title>
+    <title>BINARY LOOP // SCAYAR</title>
     <link rel="stylesheet" href="style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Share+Tech+Mono&display=swap"
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Share+Tech+Mono&display=swap"
         rel="stylesheet">
 </head>
 
@@ -16,42 +16,52 @@
 
         <!-- HEADER -->
         <header>
-            <div class="logo">LASER_TRAP <span class="blink">_</span></div>
+            <div class="logo">BINARY_LOOP <span class="blink">_</span></div>
             <nav>
-                <a href="#home" onclick="showSection('home')">HOME</a>
-                <a href="#leaderboard" onclick="showSection('leaderboard')">LEADERBOARD</a>
-                <a href="#about" onclick="showSection('about')">ABOUT</a>
+                <a href="#" onclick="showSection('home')">HOME</a>
+                <a href="#" onclick="showSection('leaderboard')">LEADERBOARD</a>
+                <a href="#" onclick="showSection('about')">ABOUT</a>
             </nav>
         </header>
 
         <!-- HOME SECTION -->
         <section id="home" class="active">
             <div class="hero">
-                <h1>SYSTEM BREACH DETECTED</h1>
-                <p>DID YOU DEFEAT THE LASER?</p>
-                <button class="cy-btn" onclick="showSection('entry')">ENTER TOKEN</button>
+                <div class="glitch-wrapper">
+                    <h1 class="glitch" data-text="SIGNAL ENCRYPTED">SIGNAL ENCRYPTED</h1>
+                </div>
+                <p class="subtitle">AWAITING DECRYPTION...</p>
+                <p class="instruction">DID YOU DEFEAT THE LASER?</p>
+                <button class="cy-btn pulse" onclick="showSection('entry')">
+                    <span class="btn-text">UPLOAD TOKEN</span>
+                    <span class="btn-arrow">→</span>
+                </button>
             </div>
         </section>
 
         <!-- ENTRY SECTION -->
         <section id="entry" class="hidden">
             <div class="card">
-                <h2>IDENTIFICATION</h2>
+                <h2><span class="accent">//</span> IDENTIFICATION</h2>
                 <form id="hackForm">
                     <div class="input-group">
                         <label>AGENT NAME</label>
-                        <input type="text" id="name" placeholder="Enter Name" required>
+                        <input type="text" id="name" placeholder="أدخل اسمك / Enter Name" required maxlength="30">
                     </div>
                     <div class="input-group">
                         <label>CLASS / UNIT</label>
-                        <input type="text" id="className" placeholder="e.g. 10-A">
+                        <input type="text" id="classUnit" placeholder="مثال: 10-A / e.g. 10-A" maxlength="20">
                     </div>
                     <div class="input-group">
-                        <label>ACCESS TOKEN</label>
-                        <input type="text" id="token" placeholder="XXXXXX" maxlength="6" required
-                            style="text-transform:uppercase;">
+                        <label>SECURE TOKEN</label>
+                        <input type="text" id="token" placeholder="XXXX" maxlength="4" required
+                            pattern="[0-9]{4}" inputmode="numeric"
+                            style="text-transform:uppercase; letter-spacing: 8px; font-size: 1.5rem; text-align: center;">
+                        <small class="hint">أدخل الرمز المكون من 4 أرقام من الجهاز</small>
                     </div>
-                    <button type="submit" class="cy-btn glitch-effect">INITIATE UPLOAD</button>
+                    <button type="submit" class="cy-btn glitch-effect">
+                        <span class="btn-text">INITIATE UPLOAD</span>
+                    </button>
                 </form>
                 <div id="statusMsg"></div>
             </div>
@@ -59,7 +69,21 @@
 
         <!-- LEADERBOARD SECTION -->
         <section id="leaderboard" class="hidden">
-            <h2>TOP AGENTS</h2>
+            <h2><span class="accent">//</span> TOP AGENTS</h2>
+            <div class="stats-bar">
+                <div class="stat">
+                    <span class="stat-value" id="totalPlayers">-</span>
+                    <span class="stat-label">TOTAL</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-value" id="verifiedPlayers">-</span>
+                    <span class="stat-label">VERIFIED</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-value" id="topScore">-</span>
+                    <span class="stat-label">TOP SCORE</span>
+                </div>
+            </div>
             <div class="table-wrapper">
                 <table id="scoreTable">
                     <thead>
@@ -68,28 +92,29 @@
                             <th>AGENT</th>
                             <th>UNIT</th>
                             <th>SCORE</th>
+                            <th>STATUS</th>
                         </tr>
                     </thead>
                     <tbody>
-                        <!-- JS WILL POPULATE -->
                         <tr>
-                            <td colspan="4">LOADING DATA...</td>
+                            <td colspan="5">LOADING DATA...</td>
                         </tr>
                     </tbody>
                 </table>
             </div>
+            <button class="cy-btn small" onclick="loadLeaderboard()">↻ REFRESH</button>
         </section>
 
         <!-- ABOUT SECTION -->
         <section id="about" class="hidden">
             <div class="card about-card">
-                <h2>SYSTEM ARCHITECTURE</h2>
+                <h2><span class="accent">//</span> SYSTEM ARCHITECTURE</h2>
 
                 <div class="about-grid">
                     <div class="about-item">
-                        <h3>BINARY LOOP ENGINE</h3>
+                        <h3>🔐 BINARY LOOP ENGINE</h3>
                         <p>
-                            At the core lies the <strong>Binary Loop v10</strong> firmware, running on an ESP32
+                            At the core lies the <strong>Binary Loop v11</strong> firmware, running on an ESP32
                             microcontroller.
                             It simulates a high-security encryption interface where users must perform real-time
                             <strong>XOR (Exclusive OR)</strong> logic operations to decrypt incoming signals.
@@ -97,7 +122,7 @@
                     </div>
 
                     <div class="about-item">
-                        <h3>TOKENIZATION PROTOCOL</h3>
+                        <h3>🔑 TOKENIZATION PROTOCOL</h3>
                         <p>
                             The system operates on an <strong>Offline Zero-Trust Model</strong>.
                             Upon completing the challenge, the ESP32 generates a cryptographically hashed
@@ -107,20 +132,16 @@
                     </div>
 
                     <div class="about-item">
-                        <h3>HARDWARE STACK</h3>
-                        <p>
+                        <h3>⚡ HARDWARE STACK</h3>
                         <ul>
-                            <li><strong>ESP32 Dev Module</strong>: Dual-Core 240MHz Processor.</li>
-                            <li><strong>OLED (128x64)</strong>: I2C Display for Cipher Visuals.</li>
-                            <li><strong>Laser Tripwire</strong>: High-speed LDR (Light Dependent Resistor) interrupt
-                                sensor.</li>
-                            <li><strong>NeoPixel</strong>: RGB State Feedback.</li>
+                            <li><strong>ESP32 Dev Module</strong>: Dual-Core 240MHz Processor</li>
+                            <li><strong>OLED (128x64)</strong>: I2C Display for Cipher Visuals</li>
+                            <li><strong>Laser Tripwire</strong>: High-speed IR sensor interrupt</li>
                         </ul>
-                        </p>
                     </div>
 
                     <div class="about-item">
-                        <h3>EDUCATIONAL OBJECTIVE</h3>
+                        <h3>📚 EDUCATIONAL OBJECTIVE</h3>
                         <p>
                             Designed to gamify <strong>Boolean Algebra</strong> and <strong>Binary Arithmetic</strong>.
                             Players engage with concepts like Rising-Edge Detection, Logic Gates, and
@@ -134,11 +155,16 @@
                     <p>Advanced Systems Engineer & Full Stack Developer</p>
                     <div class="links">
                         <a href="https://scayar.com" target="_blank" class="link-item">SCAYAR.COM</a>
-                        <a href="https://github.com/Scayar" target="_blank" class="link-item">GITHUB_REPO</a>
+                        <a href="https://github.com/Scayar" target="_blank" class="link-item">GITHUB</a>
                     </div>
                 </div>
             </div>
         </section>
+
+        <!-- FOOTER -->
+        <footer>
+            <p>BINARY LOOP v11.0 | © 2026 SCAYAR | Built for Advanced Tech Education</p>
+        </footer>
 
     </div>
 

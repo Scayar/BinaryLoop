@@ -1,0 +1,11 @@
+cyberpunk tactical mission poster for educational puzzle game "BINARY LOOP", dark futuristic military aesthetic, neon green #00ff41 and cyan #00d9ff accents on pure black background, matrix-style binary code rain effect, tactical HUD overlay elements, glitch effects, circuit board patterns, holographic glowing title, professional game poster design --ar 2:3 --v 6 --style raw
+
+LAYOUT: Large glowing neon title "BINARY LOOP" at top with subtitle "XOR DECRYPTION CHALLENGE v12.0". Left side: Mission briefing sections "OBJECTIVE" and "HOW TO PLAY" with numbered steps. Center: Empty white-bordered rectangular box with dashed lines labeled "QR CODE HERE" - completely blank inside, no QR code pattern. Right side: "DECRYPTION HINTS" section with XOR logic rules (0⊕0=0, 0⊕1=1, 1⊕0=1, 1⊕1=0) and tactical tips. Bottom section: "MISSION PROTOCOLS" with checkmarks, and credits "Project Architect: Scayar | GitHub: github.com/scayar | Version 12.0 - Button Edition"
+
+CONTENT TEXT:
+OBJECTIVE: Decrypt binary signals using XOR logic, Complete 30 levels, Generate secure token, Upload via QR scanner
+HOW TO PLAY: 1. Press BLUE button to start, 2. BLUE button flips bits, 3. RED button to quit, 4. Solve PLAIN = CIPHER XOR KEY, 5. Complete levels for score, 6. Get 4-digit token, 7. Scan QR code to submit
+HINTS: XOR rules table, Watch cursor movement, Memorize key shown at start, Example calculation 1010⊕0011=1001
+PROTOCOLS: Unique tokens per session, Invalid = 0 score, One-time use only, Real-time leaderboard
+
+DESIGN: High contrast text, readable fonts, tactical military style, digital scanlines overlay, hex grid background, print quality resolution, empty QR box clearly marked for manual placement --no qr code, barcode, red colors, cluttered design, small text

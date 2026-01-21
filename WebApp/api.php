@@ -158,6 +158,13 @@ switch ($action) {
             break;
         }
         
+        // Validate token is numeric (4 digits)
+        if (!preg_match('/^[0-9]{4}$/', $token)) {
+            http_response_code(400);
+            echo json_encode(['success' => false, 'message' => 'التوكن يجب أن يكون 4 أرقام / Token must be 4 digits']);
+            break;
+        }
+        
         // Load current leaderboard
         $leaderboard = loadLeaderboard();
         

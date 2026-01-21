@@ -1,9 +1,9 @@
-# BINARY LOOP: The Ultimate Laser Challenge (v11)
+# BINARY LOOP: Button Edition (v12.0)
 
-![Status](https://img.shields.io/badge/STATUS-OPERATIONAL-brightgreen) ![Version](https://img.shields.io/badge/VERSION-11.0-blue) ![Hardware](https://img.shields.io/badge/HARDWARE-ESP32-orange) ![Backend](https://img.shields.io/badge/BACKEND-PHP-purple)
+![Status](https://img.shields.io/badge/STATUS-OPERATIONAL-brightgreen) ![Version](https://img.shields.io/badge/VERSION-12.0-blue) ![Hardware](https://img.shields.io/badge/HARDWARE-ESP32-orange) ![Backend](https://img.shields.io/badge/BACKEND-PHP-purple)
 
 **Project Architect:** Scayar  
-**Type:** Wall-Mounted Physical Cyber-Challenge & Mobile Uplink
+**Type:** Educational Hardware Puzzle & Verification System
 
 ---
 
@@ -11,41 +11,43 @@
 
 **Binary Loop** is a hybrid physical-digital puzzle game designed to teach binary logic and cryptography concepts through an immersive "Cyberpunk" experience.
 
-Players interact with a **Laser Tripwire** to "flip bits" on an OLED screen, attempting to decrypt a binary cipher using **XOR (Exclusive OR)** logic. The system operates in an **Offline Air-Gapped Mode**, generating a secure 4-digit verification token upon victory, which is then validated on a separate PHP Web Dashboard.
+Players use **two buttons** to solve XOR (Exclusive OR) logic puzzles on an OLED screen. The system operates in an **Offline Air-Gapped Mode**, generating a secure 4-digit verification token upon completion, which is then validated on a separate PHP Web Dashboard.
 
 ### Core Objectives
-* **Gamification**: Turn Boolean Algebra into a high-stakes laser game
+* **Gamification**: Turn Boolean Algebra into an interactive button game
 * **Security**: Demonstrate cryptographic hashing and "Zero-Trust" verification
-* **Hardware Control**: Showcase real-time sensor processing on the ESP32
+* **Hardware Control**: Showcase real-time button processing on the ESP32
 * **Anti-Cheat**: Token-based verification prevents score manipulation
 
 ---
 
 ## 🔄 The Student Journey (A to Z Flow)
 
-### Phase 1: The Interception (Attraction)
-* **Status**: Device in Idle Mode - "Matrix Rain" animation with "SIGNAL ENCRYPTED... AWAITING DECRYPTION"
-* **Action**: Student sees laser beam and glowing electronics
-* **Trigger**: Student puts hand through laser beam
+### Phase 1: The Start
+* **Status**: Device in Idle Mode - Shows "BINARY LOOP" with instructions
+* **Action**: Student sees the device with two buttons (Blue & Red)
+* **Trigger**: Student presses **BLUE button** to start
 * **Feedback**: Game initializes immediately
 
 ### Phase 2: The Decryption (The Challenge)
 * **The Puzzle**: Screen displays XOR logic puzzle
   ```
-  CIPHER: 1 0 1 0
   KEY:    0 0 1 1
+  CIPHER: 1 0 1 0
   TARGET: _ _ _ _ (Student must create 1 0 0 1)
   ```
-* **Interaction**: Student waves hand through laser like a hacker breaking a sensor
-* **Visual Feedback**: Each beam break flips a bit on OLED in real-time
+* **Interaction**: 
+  - **BLUE button** = Flip the bit at cursor position
+  - **RED button** = Give up and exit
+* **Visual Feedback**: Cursor moves automatically, bits flip on button press
 * **Result**: 
-  - ✓ Success: Screen flashes "ACCESS GRANTED", level increases
-  - ✗ Failure: Screen flashes "DATA CORRUPTED"
+  - ✓ Success: Screen flashes "CORRECT!", level increases
+  - ✗ Give Up: Press RED to exit early
 
 ### Phase 3: The Extraction (The Reward)
 * **Completion**: After 30 levels (or exit), session ends
 * **The Token**: ESP32 generates cryptographic 4-digit code (e.g., `9482`)
-* **Display**: `DATA SECURED. TOKEN: [9482] - SCAN QR CODE ON WALL`
+* **Display**: Shows score, level, and token with "PRESS BLUE FOR NEW GAME"
 
 ### Phase 4: The Uplink (Mobile Integration)
 1. **Scan**: Student scans QR Code on poster
@@ -69,28 +71,31 @@ Players interact with a **Laser Tripwire** to "flip bits" on an OLED screen, att
 |-----------|-------------|
 | ESP32 Dev Module | Main controller |
 | OLED 0.96" (SSD1306) | 128x64 I2C Display |
-| Laser Module | 5V laser diode |
-| Laser Receiver | IR/LDR sensor module |
-| Push Button | Reset/Exit button |
+| Blue Button | Start/Flip button |
+| Red Button | Give Up button |
 
 ### Wiring Diagram
 
 ```
-┌─────────────────────────────────────────────────────────────┐
-│                      ESP32 PINOUT                           │
-├─────────────────────────────────────────────────────────────┤
-│                                                             │
-│  OLED 0.96" (SSD1306)          LASER RECEIVER              │
-│  ├── GND  → ESP32 GND          ├── GND → ESP32 GND         │
-│  ├── VDD  → ESP32 3.3V         ├── VCC → ESP32 VIN (5V)    │
-│  ├── SCK  → ESP32 D15          └── OUT → ESP32 D35         │
-│  └── SDA  → ESP32 D2                                        │
-│                                                             │
-│  BUTTON                         LASER MODULE (Always On)   │
-│  ├── Pin1 → ESP32 D12          ├── VCC → 5V Power Supply   │
-│  └── Pin2 → ESP32 GND          └── GND → GND               │
-│                                                             │
-└─────────────────────────────────────────────────────────────┘
+┌─────────────────────────────────────────────┐
+│            ESP32 PINOUT                     │
+├─────────────────────────────────────────────┤
+│                                             │
+│  OLED 0.96" (SSD1306)                      │
+│  ├── GND  → ESP32 GND                      │
+│  ├── VDD  → ESP32 3.3V                     │
+│  ├── SCK  → ESP32 D15 (GPIO15)             │
+│  └── SDA  → ESP32 D2  (GPIO2)              │
+│                                             │
+│  BLUE BUTTON (Start/Flip)                  │
+│  ├── Pin1 → ESP32 D26 (GPIO26)             │
+│  └── Pin2 → ESP32 GND                      │
+│                                             │
+│  RED BUTTON (Give Up)                       │
+│  ├── Pin1 → ESP32 D25 (GPIO25)             │
+│  └── Pin2 → ESP32 GND                      │
+│                                             │
+└─────────────────────────────────────────────┘
 ```
 
 ### Pin Summary Table
@@ -100,10 +105,8 @@ Players interact with a **Laser Tripwire** to "flip bits" on an OLED screen, att
 | **OLED SCK** | GPIO 15 (D15) | I2C Clock |
 | **OLED VDD** | 3.3V | Power |
 | **OLED GND** | GND | Ground |
-| **Laser Receiver OUT** | GPIO 35 (D35) | Signal input |
-| **Laser Receiver VCC** | VIN (5V) | Power |
-| **Laser Receiver GND** | GND | Ground |
-| **Button** | GPIO 12 (D12) | Internal pullup, press to GND |
+| **Blue Button** | GPIO 26 (D26) | Internal pullup, press to GND |
+| **Red Button** | GPIO 25 (D25) | Internal pullup, press to GND |
 
 ---
 
@@ -167,7 +170,8 @@ The PHP server performs a **Brute Force Reverse Lookup**, scanning all possible 
 1. **Token Uniqueness**: Each game session generates a unique token
 2. **Duplicate Detection**: Same token can't be submitted twice
 3. **Score Validation**: Invalid tokens result in 0 score
-4. **Rising Edge Detection**: Sensor triggers only on beam break (not hold)
+4. **Button Debounce**: 120ms debounce prevents accidental double-presses
+5. **Input Validation**: Token must be exactly 4 numeric digits
 
 ---
 
@@ -178,8 +182,7 @@ BinaryLoop/
 ├── Unified_ESP32/
 │   ├── src/
 │   │   └── main.cpp          # ESP32 firmware
-│   ├── platformio.ini        # PlatformIO config
-│   └── data/                 # SPIFFS data (unused)
+│   └── platformio.ini        # PlatformIO config
 ├── WebApp/
 │   ├── api.php               # PHP API backend
 │   ├── index.php             # Redirect to public
@@ -194,12 +197,25 @@ BinaryLoop/
 
 ---
 
+## 🎮 How to Play
+
+1. **Start**: Press **BLUE button** on idle screen
+2. **Play**: 
+   - Watch the cursor move automatically
+   - Press **BLUE** to flip the bit at cursor position
+   - Press **RED** to give up and exit
+3. **Solve**: Match the XOR result (CIPHER XOR KEY)
+4. **Complete**: After 30 levels or giving up, get your token
+5. **Submit**: Scan QR code and enter token on web dashboard
+
+---
+
 ## 🛠 Troubleshooting
 
 | Issue | Solution |
 |-------|----------|
 | **OLED not working** | Check I2C wiring (SDA→D2, SCK→D15), verify address 0x3C |
-| **Sensor not detecting** | Check VCC→VIN, OUT→D35. Test with Serial monitor |
+| **Buttons not responding** | Check wiring: One pin to GPIO, other to GND |
 | **Invalid token** | Ensure student didn't restart game. Each run = new token |
 | **PHP errors** | Check PHP 7.4+ installed, verify file permissions |
 | **Leaderboard empty** | Ensure `leaderboard.json` exists and is writable |

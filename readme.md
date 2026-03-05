@@ -25,12 +25,19 @@
  ╚══════════════════════════════════════════════╝
 ```
 
+<br>
+
+### 🎮 Gameplay Demo
+
+![Gameplay Demo](assets/vd.MOV)
+
 </div>
 
 ---
 
 ## Table of Contents
 
+- [Gameplay Demo](#-gameplay-demo)
 - [How It Works](#how-it-works)
 - [System Architecture](#system-architecture)
 - [Hardware Setup](#hardware-setup)
@@ -430,6 +437,7 @@ Returns aggregate statistics.
 
 ```
 BinaryLoop/
+├── assets/                     # Media (e.g. gameplay.mp4 for README demo)
 ├── Unified_ESP32/              # ESP32 Firmware
 │   ├── platformio.ini          # PlatformIO configuration & dependencies
 │   ├── .gitignore

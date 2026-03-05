@@ -29,7 +29,7 @@
 
 ### 🎮 Gameplay Demo
 
-![Gameplay Demo](assets/vd.MOV)
+![Gameplay Demo](assets/g.gif)
 
 </div>
 

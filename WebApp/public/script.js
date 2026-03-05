@@ -1,7 +1,7 @@
 /**
  * BINARY LOOP - Frontend JavaScript
  * Project Architect: Scayar
- * Version: 11.0
+ * Version: 12.0
  */
 
 // API URL - Works with PHP backend
@@ -174,7 +174,7 @@ document.getElementById('token').addEventListener('input', (e) => {
 
 // Initialize on load
 document.addEventListener('DOMContentLoaded', () => {
-    console.log('BINARY LOOP v11.0 - Frontend Initialized');
+    console.log('BINARY LOOP v12.0 - Frontend Initialized');
     
     // Check if we should show leaderboard (from QR scan with hash)
     if (window.location.hash === '#leaderboard') {

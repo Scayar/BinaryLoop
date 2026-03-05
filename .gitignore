@@ -1,6 +1,24 @@
+# PlatformIO
 .pio
 .vscode
+
+# Dependencies
 node_modules
+
+# Build artifacts
 *.log
 *.bin
 *.elf
+
+# Runtime data
+WebApp/leaderboard.json
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE
+*.swp
+*.swo
+*~

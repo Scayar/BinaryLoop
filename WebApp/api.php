@@ -249,7 +249,7 @@ switch ($action) {
         // API info
         echo json_encode([
             'name' => 'BINARY LOOP API',
-            'version' => '11.0',
+            'version' => '12.0',
             'endpoints' => [
                 'GET ?action=leaderboard' => 'Get leaderboard',
                 'POST ?action=submit' => 'Submit score (name, classUnit, token)',
